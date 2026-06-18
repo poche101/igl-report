@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf6ee;
+  --paper-deep: #f3ecdc;
+  --ink: #1f2e27;
+  --ink-soft: #3f5048;
+  --lamp: #c2812f;
+  --lamp-deep: #a86824;
+  --sage: #7c9a82;
+  --sage-deep: #54705a;
+  --rust: #a8472f;
+  --line: #ddd2b8;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-lamp: var(--lamp);
+  --color-lamp-deep: var(--lamp-deep);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-rust: var(--rust);
+  --color-line: var(--line);
+  --font-serif-display: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@keyframes lamp-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.6) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+@keyframes line-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-lamp-glow {
+  animation: lamp-glow 3.4s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lamp-glow,
+  .animate-rise-in,
+  .animate-stamp-in {
+    animation: none !important;
+  }
+}
